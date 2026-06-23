@@ -1,0 +1,311 @@
+/* ===========================================================
+   RAISA HERCOVICH — PORTFOLIO
+   Dirección visual: "lámina técnica / blueprint"
+   inspirada en los planos y dossiers de diseño industrial.
+   =========================================================== */
+
+/* ===========================================================
+   1. VARIABLES Y RESET BASE
+   =========================================================== */
+
+:root {
+    /* Paleta (3 colores obligatorios + variantes) */
+    --color-primario: #1B2A4A;   /* azul tinta de plano */
+    --color-secundario: #EEF2F5; /* papel de plano */
+    --color-acento: #E8590C;     /* naranja señalética industrial */
+
+    --color-texto: #1A1A1A;
+    --color-texto-claro: #FFFFFF;
+    --color-borde: #C9D2DA;
+
+    /* Tipografía */
+    --fuente-titulo: 'Space Grotesk', sans-serif;
+    --fuente-cuerpo: 'Work Sans', sans-serif;
+    --fuente-etiqueta: 'IBM Plex Mono', monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.page-main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    color: var(--color-texto);
+    background-color: var(--color-secundario);
+    line-height: 1.6;
+}
+
+/* ===========================================================
+   2. FONDO PERSONALIZADO (grilla tipo blueprint)
+   =========================================================== */
+
+body {
+    background-image:
+        linear-gradient(var(--color-borde) 1px, transparent 1px),
+        linear-gradient(90deg, var(--color-borde) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center top;
+}
+
+/* ===========================================================
+   3. ENCABEZADO / NAVEGACIÓN
+   =========================================================== */
+
+.site-header {
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.brand {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-texto-claro);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.2rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    color: var(--color-acento);
+    border-color: var(--color-acento);
+}
+
+/* ===========================================================
+   4. SECCIÓN HERO (presentación de cada página)
+   =========================================================== */
+
+.hero-section {
+    padding: 3.5rem 0 2.5rem;
+}
+
+.eyebrow {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-acento);
+    margin-bottom: 0.75rem;
+}
+
+.hero-title {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 3rem;
+    line-height: 1.1;
+    color: var(--color-primario);
+    margin-bottom: 1.25rem;
+}
+
+.lead-text {
+    font-size: 1.1rem;
+    max-width: 60ch;
+    color: var(--color-texto);
+    margin-bottom: 2rem;
+}
+
+/* ===========================================================
+   5. SECCIONES DE CONTENIDO
+   =========================================================== */
+
+.content-section {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--color-borde);
+}
+
+.content-section--paper {
+    background-color: var(--color-texto-claro);
+    border-radius: 4px;
+    padding: 2.5rem 1.5rem;
+    margin: 0 -1.5rem;
+}
+
+.section-title {
+    font-family: var(--fuente-titulo);
+    font-weight: 700;
+    font-size: 1.75rem;
+    color: var(--color-primario);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-acento);
+    display: inline-block;
+}
+
+.text-block {
+    margin-bottom: 1.75rem;
+}
+
+.text-block:last-child {
+    margin-bottom: 0;
+}
+
+.subsection-title {
+    font-family: var(--fuente-titulo);
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: var(--color-primario);
+    margin-bottom: 0.5rem;
+}
+
+.text-block p,
+.lead-text {
+    font-size: 1rem;
+}
+
+/* ===========================================================
+   6. TARJETAS DE PROYECTO
+   =========================================================== */
+
+.project-card {
+    background-color: var(--color-texto-claro);
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-acento);
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.project-card:last-child {
+    margin-bottom: 0;
+}
+
+/* ===========================================================
+   7. FIGURAS E IMÁGENES (estilo lámina técnica)
+   =========================================================== */
+
+.figure-frame {
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-texto-claro);
+    padding: 0.5rem;
+    margin-top: 1.5rem;
+}
+
+.figure-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-borde);
+}
+
+.figure-caption {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.8rem;
+    color: var(--color-primario);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 0.3rem 0.2rem;
+}
+
+/* ===========================================================
+   8. LISTA DE HABILIDADES
+   =========================================================== */
+
+.skills-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skills-item {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.85rem;
+    background-color: var(--color-secundario);
+    border: 1px solid var(--color-primario);
+    color: var(--color-primario);
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+}
+
+/* ===========================================================
+   9. PIE DE PÁGINA
+   =========================================================== */
+
+.site-footer {
+    background-color: var(--color-primario);
+    color: var(--color-texto-claro);
+    margin-top: 3rem;
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.copyright {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.8rem;
+}
+
+.social-list {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+}
+
+.social-link {
+    font-family: var(--fuente-etiqueta);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--color-texto-claro);
+    text-decoration: none;
+}
+
+.social-link:hover,
+.social-link:focus {
+    color: var(--color-acento);
+}
+
+/* ===========================================================
+   10. RESPONSIVE
+   =========================================================== */
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 2.1rem;
+    }
+
+    .site-header,
+    .site-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .content-section--paper {
+        margin: 0;
+    }
+}
